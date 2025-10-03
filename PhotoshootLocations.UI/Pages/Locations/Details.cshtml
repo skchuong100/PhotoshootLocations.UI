@@ -1,0 +1,51 @@
+﻿@page "{id}"
+@model PhotoshootLocations.UI.Pages.Locations.DetailsModel
+@{
+    ViewData["Title"] = "Location";
+    Layout = "_Layout";
+}
+@if (Model.Location is null)
+{
+    <h1>Not found</h1>
+}
+else
+{
+    <h1>@Model.Location.Name</h1>
+    <p>@Model.Location.City, @Model.Location.Region (@Model.Location.Country)</p>
+    <p>Lat/Lng: @Model.Location.Lat, @Model.Location.Lng</p>
+
+    <section>
+        <h2>Photos (placeholder)</h2>
+        @if (!(Model.Media?.Any() ?? false))
+        {
+            <p>No media yet.</p>
+        }
+        else
+        {
+            foreach (var m in Model.Media)
+            {
+                <figure class="card">
+                    <img src="@m.Url" alt="Location photo" style="max-width:100%; height:auto;" />
+                    <figcaption>@m.Attribution (@m.TimeHint)</figcaption>
+                </figure>
+            }
+        }
+    </section>
+
+    <section>
+        <h2>Hours (placeholder)</h2>
+        @if (Model.Hours?.WeeklyText is { Count: > 0 })
+        {
+            <ul>
+                @foreach (var line in Model.Hours.WeeklyText)
+                {
+                    <li>@line</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No hours available.</p>
+        }
+    </section>
+}

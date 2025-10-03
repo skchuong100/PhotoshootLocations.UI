@@ -1,0 +1,43 @@
+﻿@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photoshoot Locations</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="app-header">
+        <a class="brand" asp-page="/Index">Free Photoshoot Locations</a>
+        <nav class="nav">
+            <a asp-page="/Results">Discover</a>
+
+            @if (User?.Identity?.IsAuthenticated == true)
+            {
+                <span style="margin-left:12px;">@User.Identity?.Name</span>
+                <a style="margin-left:12px;" asp-page="/Account/Index">Account</a>
+                <a style="margin-left:12px;" asp-page="/Auth/SignOut">Sign out</a>
+            }
+
+            else
+            {
+                <a style="margin-left:12px;" asp-page="/Auth/SignIn">Log in</a>
+                <a style="margin-left:12px;" asp-page="/Auth/SignUp">Sign up</a>
+            }
+        </nav>
+    </header>
+
+    <main id="content" class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="app-footer">
+        <small>&copy; @DateTime.UtcNow.Year Free Photoshoot Locations</small>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

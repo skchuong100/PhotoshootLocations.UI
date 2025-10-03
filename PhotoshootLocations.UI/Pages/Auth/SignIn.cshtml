@@ -1,0 +1,20 @@
+﻿@page
+@model PhotoshootLocations.UI.Pages.Auth.SignInModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Log in";
+}
+<h1>Log in</h1>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <p>@Model.Error</p>
+}
+
+<form method="post">
+    <div><label>Email <input name="Email" value="@Model.Email" /></label></div>
+    <div><label>Password <input name="Password" type="password" /></label></div>
+    <button type="submit">Log in</button>
+</form>
+
+<p><a asp-page="/Auth/Forgot">Forgot password?</a></p>

@@ -1,0 +1,15 @@
+﻿@page
+@model PhotoshootLocations.UI.Pages.Auth.ForgotModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Forgot password";
+}
+<h1>Forgot password</h1>
+@if (Model.Sent)
+{
+    <p>If the email exists, a reset link was sent (mock).</p>
+}
+<form method="post">
+    <div><label>Email <input name="Email" value="@Model.Email" /></label></div>
+    <button type="submit">Send reset link</button>
+</form>

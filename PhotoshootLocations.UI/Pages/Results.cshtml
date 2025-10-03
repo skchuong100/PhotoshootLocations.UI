@@ -1,0 +1,34 @@
+﻿@page
+@model PhotoshootLocations.UI.Pages.ResultsModel
+@{
+    ViewData["Title"] = "Results";
+    Layout = "_Layout";
+}
+<h1>Results</h1>
+
+<section class="results-shell">
+    <div class="list-panel">
+        <h2>Locations (@(Model.Data?.Total ?? 0))</h2>
+
+        @if (Model.Data is null || !(Model.Data.Results?.Any() ?? false))
+        {
+            <p>No results. Try different keywords or tags.</p>
+        }
+        else
+        {
+            foreach (var item in Model.Data.Results)
+            {
+                <article class="card">
+                    <h3><a asp-page="/Locations/Details" asp-route-id="@item.Id">@item.Name</a></h3>
+                    <p>@item.City, @item.Region (@item.Country) · @item.Type</p>
+                    <p>Lat/Lng: @item.Lat, @item.Lng</p>
+                </article>
+            }
+        }
+    </div>
+
+    <div class="map-panel">
+        <h2>Map (placeholder)</h2>
+        <p>This is reserved for MapLibre. Clicking a card will eventually focus the map.</p>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+﻿@page
+@model PhotoshootLocations.UI.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+    Layout = "_Layout";
+}
+<h1>Find a photoshoot location</h1>
+
+<form method="post" asp-page-handler="Search">
+    <div>
+        <label for="q">Keywords</label>
+        <input id="q" name="Q" value="@Model.Q" />
+    </div>
+    <div>
+        <label for="tags">Tags (comma-separated)</label>
+        <input id="tags" name="Tags" value="@Model.Tags" />
+    </div>
+    <div>
+        <label for="radiusM">Radius (m)</label>
+        <input id="radiusM" name="RadiusM" type="number" min="100" step="100" value="@Model.RadiusM" />
+    </div>
+    <button type="submit">Search</button>
+</form>
