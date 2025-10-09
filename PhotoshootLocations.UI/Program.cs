@@ -9,8 +9,21 @@ builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<IAuthService, MockAuthService>();
 
-// existing mock API client
-builder.Services.AddSingleton<IApiClient, MockApiClient>();
+// Choose Worker-backed API client when a base URL is configured
+var workerBase = builder.Configuration["WorkerApi:BaseUrl"];
+if (!string.IsNullOrWhiteSpace(workerBase))
+{
+    builder.Services.AddHttpClient<IApiClient, HttpApiClient>(client =>
+    {
+        client.BaseAddress = new Uri(workerBase!);
+        // Optional: timeouts, default headers, etc.
+    });
+}
+else
+{
+    // Fallback to in-memory mock
+    builder.Services.AddSingleton<IApiClient, MockApiClient>();
+}
 
 var app = builder.Build();
 

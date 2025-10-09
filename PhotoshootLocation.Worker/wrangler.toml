@@ -1,0 +1,20 @@
+name = "photoshootlocations-worker"
+main = "src/index.ts"
+compatibility_date = "2025-10-01"
+node_compat = false
+
+[vars]
+PEPPER = "CHANGE_ME_IN_PROD"   # server-side pepper for password KDF
+ACCESS_TTL_SEC = "900"         # 15 min
+REFRESH_TTL_SEC = "1209600"    # 14 days
+
+# Bindings
+[[d1_databases]]
+binding = "DB"
+database_name = "photoshoot_db"
+database_id = "photoshoot_db"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "photoshoot_cache"
+preview_id = "photoshoot_cache_dev"
