@@ -6,13 +6,15 @@ public sealed class MockAuthMiddleware(RequestDelegate next)
 {
     public async Task InvokeAsync(HttpContext ctx)
     {
-        if (ctx.Request.Cookies.TryGetValue("psl_access", out var token) && token == "mock")
-        {
-            var email = ctx.Request.Cookies.TryGetValue("psl_email", out var e) ? e : "user@example.com";
+        var cookies = ctx.Request.Cookies;
+        var access = cookies["psl_access"];     // must match Worker cookie name
+        var email = cookies["psl_email"];      // helper cookie from proxy
 
-            var id = new ClaimsIdentity("mock"); 
-            id.AddClaim(new Claim(ClaimTypes.Name, email));
-            id.AddClaim(new Claim(ClaimTypes.Email, email));
+        if (!string.IsNullOrEmpty(access))
+        {
+            var id = new ClaimsIdentity("cookie");
+            // If we have an email, great; otherwise show a generic name
+            id.AddClaim(new Claim(ClaimTypes.Name, string.IsNullOrEmpty(email) ? "Signed in" : email));
             ctx.User = new ClaimsPrincipal(id);
         }
         System.Diagnostics.Debug.WriteLine("REQ cookies: " +

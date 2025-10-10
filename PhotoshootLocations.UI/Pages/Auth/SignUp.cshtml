@@ -1,19 +1,26 @@
 ﻿@page
 @model PhotoshootLocations.UI.Pages.Auth.SignUpModel
-@{
-    Layout = "_Layout";
-    ViewData["Title"] = "Sign up";
-}
-<h1>Sign up</h1>
 
-@if (!string.IsNullOrEmpty(Model.Error))
+<h2>Sign up</h2>
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
 {
-    <p>@Model.Error</p>
+    <div class="error" style="color:#b00; margin-bottom:12px;">@Model.Error</div>
 }
 
 <form method="post">
-    <div><label>Email <input name="Email" value="@Model.Email" /></label></div>
-    <div><label>Password <input name="Password" type="password" /></label></div>
-    <div><label>Confirm  <input name="Confirm" type="password" /></label></div>
+    <div>
+        <label for="email">Email</label>
+        <input id="email" asp-for="Email" type="email" required />
+    </div>
+    <div>
+        <label for="password">Password</label>
+        <input id="password" asp-for="Password" type="password" required />
+    </div>
+    <div>
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" asp-for="Confirm" type="password" required />
+    </div>
+
     <button type="submit">Create account</button>
 </form>

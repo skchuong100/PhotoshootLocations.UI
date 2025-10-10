@@ -4,12 +4,10 @@ using PhotoshootLocations.UI.Services;
 
 namespace PhotoshootLocations.UI.Pages.Auth;
 
-public class SignOutModel(IAuthService auth) : PageModel
+public class SignOutModel : PageModel
 {
-    public async Task<IActionResult> OnGetAsync()
+    public IActionResult OnGet()
     {
-        await auth.SignOutAsync();
-        return RedirectToPage("/Index");
+        return Redirect("/auth/logout"); // Let the proxy handle it
     }
-
 }
